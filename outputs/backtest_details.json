@@ -1,0 +1,670 @@
+{
+  "protocol": "3 expanding-origin rolling backtests; validation selects min_samples_leaf from {2, 8}; refit on train+validation; held-out test untouched",
+  "weather_interpretation": "incremental predictive value conditional on contemporaneous weather features; not causal; weather availability is assumed at prediction time",
+  "folds": [
+    {
+      "name": "origin_2016",
+      "train_end": "2015-12-31 23:59:59",
+      "validation_start": "2016-01-01",
+      "validation_end": "2016-06-30 23:59:59",
+      "test_start": "2016-07-01",
+      "test_end": "2016-12-31 23:59:59"
+    },
+    {
+      "name": "origin_2017",
+      "train_end": "2016-12-31 23:59:59",
+      "validation_start": "2017-01-01",
+      "validation_end": "2017-06-30 23:59:59",
+      "test_start": "2017-07-01",
+      "test_end": "2017-12-31 23:59:59"
+    },
+    {
+      "name": "origin_2018",
+      "train_end": "2017-12-31 23:59:59",
+      "validation_start": "2018-01-01",
+      "validation_end": "2018-06-30 23:59:59",
+      "test_start": "2018-07-01",
+      "test_end": "2018-09-30 23:59:59"
+    }
+  ],
+  "validation_tuning": {
+    "origin_2016": {
+      "calendar_baseline": {
+        "validation_candidates": [
+          {
+            "params": {
+              "min_samples_leaf": 2,
+              "max_features": 1.0
+            },
+            "validation_mae": 279.5354789519971
+          },
+          {
+            "params": {
+              "min_samples_leaf": 8,
+              "max_features": 1.0
+            },
+            "validation_mae": 271.6503606218686
+          }
+        ],
+        "selected_params": {
+          "min_samples_leaf": 8,
+          "max_features": 1.0
+        }
+      },
+      "calendar_plus_weather": {
+        "validation_candidates": [
+          {
+            "params": {
+              "min_samples_leaf": 2,
+              "max_features": 1.0
+            },
+            "validation_mae": 271.16896583588493
+          },
+          {
+            "params": {
+              "min_samples_leaf": 8,
+              "max_features": 1.0
+            },
+            "validation_mae": 262.4073690947858
+          }
+        ],
+        "selected_params": {
+          "min_samples_leaf": 8,
+          "max_features": 1.0
+        }
+      }
+    },
+    "origin_2017": {
+      "calendar_baseline": {
+        "validation_candidates": [
+          {
+            "params": {
+              "min_samples_leaf": 2,
+              "max_features": 1.0
+            },
+            "validation_mae": 234.49656170282393
+          },
+          {
+            "params": {
+              "min_samples_leaf": 8,
+              "max_features": 1.0
+            },
+            "validation_mae": 234.10898973982265
+          }
+        ],
+        "selected_params": {
+          "min_samples_leaf": 8,
+          "max_features": 1.0
+        }
+      },
+      "calendar_plus_weather": {
+        "validation_candidates": [
+          {
+            "params": {
+              "min_samples_leaf": 2,
+              "max_features": 1.0
+            },
+            "validation_mae": 232.15660779737536
+          },
+          {
+            "params": {
+              "min_samples_leaf": 8,
+              "max_features": 1.0
+            },
+            "validation_mae": 226.8693121277282
+          }
+        ],
+        "selected_params": {
+          "min_samples_leaf": 8,
+          "max_features": 1.0
+        }
+      }
+    },
+    "origin_2018": {
+      "calendar_baseline": {
+        "validation_candidates": [
+          {
+            "params": {
+              "min_samples_leaf": 2,
+              "max_features": 1.0
+            },
+            "validation_mae": 248.03232140548505
+          },
+          {
+            "params": {
+              "min_samples_leaf": 8,
+              "max_features": 1.0
+            },
+            "validation_mae": 255.17277529072373
+          }
+        ],
+        "selected_params": {
+          "min_samples_leaf": 2,
+          "max_features": 1.0
+        }
+      },
+      "calendar_plus_weather": {
+        "validation_candidates": [
+          {
+            "params": {
+              "min_samples_leaf": 2,
+              "max_features": 1.0
+            },
+            "validation_mae": 254.4424753891942
+          },
+          {
+            "params": {
+              "min_samples_leaf": 8,
+              "max_features": 1.0
+            },
+            "validation_mae": 252.4837108743606
+          }
+        ],
+        "selected_params": {
+          "min_samples_leaf": 8,
+          "max_features": 1.0
+        }
+      }
+    }
+  },
+  "prediction_output_granularity": "daily mean actual and forecast by held-out fold and model; no row-level test file written",
+  "peak_segment_definition": "observed traffic >= 90th percentile of that fold's training traffic; threshold reported on each hourly in-memory prediction",
+  "night_segment_definition": "local naive CST clock hours 00:00 through 05:59",
+  "metrics": [
+    {
+      "fold": "origin_2016",
+      "model": "calendar_baseline",
+      "train_start": "2012-10-02 09:00:00",
+      "train_end": "2015-12-31 23:00:00",
+      "validation_start": "2016-01-01 00:00:00",
+      "validation_end": "2016-06-30 23:00:00",
+      "test_start": "2016-07-01 00:00:00",
+      "test_end": "2016-12-31 23:00:00",
+      "train_n": 17491.0,
+      "validation_n": 3476.0,
+      "test_n": 4362.0,
+      "selected_params": "{\"max_features\": 1.0, \"min_samples_leaf\": 8}",
+      "n": 4362,
+      "mae": 373.1118099961319,
+      "rmse": 584.4516787887338,
+      "segment": null
+    },
+    {
+      "fold": "origin_2016",
+      "model": "calendar_plus_weather",
+      "train_start": "2012-10-02 09:00:00",
+      "train_end": "2015-12-31 23:00:00",
+      "validation_start": "2016-01-01 00:00:00",
+      "validation_end": "2016-06-30 23:00:00",
+      "test_start": "2016-07-01 00:00:00",
+      "test_end": "2016-12-31 23:00:00",
+      "train_n": 17491.0,
+      "validation_n": 3476.0,
+      "test_n": 4362.0,
+      "selected_params": "{\"max_features\": 1.0, \"min_samples_leaf\": 8}",
+      "n": 4362,
+      "mae": 374.99717470701256,
+      "rmse": 593.3033012012927,
+      "segment": null
+    },
+    {
+      "fold": "origin_2017",
+      "model": "calendar_baseline",
+      "train_start": "2012-10-02 09:00:00",
+      "train_end": "2016-12-31 23:00:00",
+      "validation_start": "2017-01-01 00:00:00",
+      "validation_end": "2017-06-30 23:00:00",
+      "test_start": "2017-07-01 00:00:00",
+      "test_end": "2017-12-31 23:00:00",
+      "train_n": 25329.0,
+      "validation_n": 4316.0,
+      "test_n": 4397.0,
+      "selected_params": "{\"max_features\": 1.0, \"min_samples_leaf\": 8}",
+      "n": 4397,
+      "mae": 263.8936438590978,
+      "rmse": 433.09261012927624,
+      "segment": null
+    },
+    {
+      "fold": "origin_2017",
+      "model": "calendar_plus_weather",
+      "train_start": "2012-10-02 09:00:00",
+      "train_end": "2016-12-31 23:00:00",
+      "validation_start": "2017-01-01 00:00:00",
+      "validation_end": "2017-06-30 23:00:00",
+      "test_start": "2017-07-01 00:00:00",
+      "test_end": "2017-12-31 23:00:00",
+      "train_n": 25329.0,
+      "validation_n": 4316.0,
+      "test_n": 4397.0,
+      "selected_params": "{\"max_features\": 1.0, \"min_samples_leaf\": 8}",
+      "n": 4397,
+      "mae": 265.9469283034339,
+      "rmse": 441.597144311567,
+      "segment": null
+    },
+    {
+      "fold": "origin_2018",
+      "model": "calendar_baseline",
+      "train_start": "2012-10-02 09:00:00",
+      "train_end": "2017-12-31 23:00:00",
+      "validation_start": "2018-01-01 00:00:00",
+      "validation_end": "2018-06-30 23:00:00",
+      "test_start": "2018-07-01 00:00:00",
+      "test_end": "2018-09-30 23:00:00",
+      "train_n": 34042.0,
+      "validation_n": 4329.0,
+      "test_n": 2204.0,
+      "selected_params": "{\"max_features\": 1.0, \"min_samples_leaf\": 2}",
+      "n": 2204,
+      "mae": 188.36138576397968,
+      "rmse": 312.2498899902236,
+      "segment": null
+    },
+    {
+      "fold": "origin_2018",
+      "model": "calendar_plus_weather",
+      "train_start": "2012-10-02 09:00:00",
+      "train_end": "2017-12-31 23:00:00",
+      "validation_start": "2018-01-01 00:00:00",
+      "validation_end": "2018-06-30 23:00:00",
+      "test_start": "2018-07-01 00:00:00",
+      "test_end": "2018-09-30 23:00:00",
+      "train_n": 34042.0,
+      "validation_n": 4329.0,
+      "test_n": 2204.0,
+      "selected_params": "{\"max_features\": 1.0, \"min_samples_leaf\": 8}",
+      "n": 2204,
+      "mae": 199.19424756106423,
+      "rmse": 358.74753733120804,
+      "segment": null
+    },
+    {
+      "fold": "origin_2016",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 1096,
+      "mae": 112.96402503833767,
+      "rmse": 207.93351071934873,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "origin_2016",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 209,
+      "mae": 287.8468283951001,
+      "rmse": 347.2194094613849,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "origin_2016",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 1096,
+      "mae": 113.89625857484957,
+      "rmse": 209.9331981738255,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "origin_2016",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 209,
+      "mae": 294.15638665416674,
+      "rmse": 353.40816427419685,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "origin_2017",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 1097,
+      "mae": 93.75878023588314,
+      "rmse": 178.32059489245435,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "origin_2017",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 495,
+      "mae": 376.6136479595484,
+      "rmse": 455.83029809052965,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "origin_2017",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 1097,
+      "mae": 93.90982011700484,
+      "rmse": 180.97750200403496,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "origin_2017",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 495,
+      "mae": 373.64724278233257,
+      "rmse": 447.9857123226961,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "origin_2018",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 551,
+      "mae": 73.4578800260357,
+      "rmse": 136.59407211174695,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "origin_2018",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 186,
+      "mae": 184.16432216113802,
+      "rmse": 240.18569347340662,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "origin_2018",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 551,
+      "mae": 84.47470293289834,
+      "rmse": 163.8822899388973,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "origin_2018",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 186,
+      "mae": 245.2919657037629,
+      "rmse": 331.35145951032564,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "all_test_windows",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": 10963.0,
+      "selected_params": "per-fold; see backtest_details.json",
+      "n": 10963,
+      "mae": 292.1647871454339,
+      "rmse": 480.3557033900795,
+      "segment": null
+    },
+    {
+      "fold": "all_test_windows",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 2744,
+      "mae": 97.35322348947797,
+      "rmse": 183.65243045253789,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "all_test_windows",
+      "model": "calendar_baseline",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 890,
+      "mae": 315.5486593219371,
+      "rmse": 394.8818976882068,
+      "segment": "observed_peak_ge_train_p90"
+    },
+    {
+      "fold": "all_test_windows",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": 10963.0,
+      "selected_params": "per-fold; see backtest_details.json",
+      "n": 10963,
+      "mae": 295.91630406337435,
+      "rmse": 494.1108168319414,
+      "segment": null
+    },
+    {
+      "fold": "all_test_windows",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 2744,
+      "mae": 99.99815356502057,
+      "rmse": 189.97388198084641,
+      "segment": "night_00_05"
+    },
+    {
+      "fold": "all_test_windows",
+      "model": "calendar_plus_weather",
+      "train_start": null,
+      "train_end": null,
+      "validation_start": null,
+      "validation_end": null,
+      "test_start": null,
+      "test_end": null,
+      "train_n": null,
+      "validation_n": null,
+      "test_n": null,
+      "selected_params": null,
+      "n": 890,
+      "mae": 328.1554782122195,
+      "rmse": 404.84055705777024,
+      "segment": "observed_peak_ge_train_p90"
+    }
+  ],
+  "data_audit": {
+    "archive_file": "metro-interstate-traffic-volume.zip",
+    "archive_sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+    "archive_size_bytes": 405547,
+    "csv_member": "Metro_Interstate_Traffic_Volume.csv.gz",
+    "csv_rows": 48204,
+    "columns": [
+      "holiday",
+      "temp",
+      "rain_1h",
+      "snow_1h",
+      "clouds_all",
+      "weather_main",
+      "weather_description",
+      "date_time",
+      "traffic_volume"
+    ],
+    "start_local_naive": "2012-10-02 09:00:00",
+    "end_local_naive": "2018-09-30 23:00:00",
+    "unique_timestamp_count": 40575,
+    "duplicate_timestamp_rows": 7629,
+    "duplicate_timestamp_groups": 5445,
+    "maximum_rows_per_timestamp": 6,
+    "duplicate_timestamp_groups_with_conflicting_traffic": 0,
+    "duplicate_timestamp_groups_with_multiple_weather_main_labels": 5349,
+    "decreasing_timestamp_transitions_after_stable_sort": 0,
+    "exact_1h_transitions_after_stable_sort": 37986,
+    "positive_gaps_over_1h_after_stable_sort": 2588,
+    "subhour_positive_transitions_after_stable_sort": 0,
+    "analysis_records_after_one_row_per_timestamp": 40575,
+    "duplicate_rows_collapsed_before_backtest": 7629,
+    "temp_unit_source_declared": "kelvin",
+    "temp_min": 0.0,
+    "temp_max": 310.07,
+    "temp_zero_rows": 10,
+    "temp_below_freezing_kelvin_rows": 13331,
+    "missing_cells_total": 0,
+    "missing_cells_by_column": {
+      "holiday": 0,
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "empty_string_cells_by_column": {
+      "holiday": 0,
+      "temp": 0,
+      "rain_1h": 0,
+      "snow_1h": 0,
+      "clouds_all": 0,
+      "weather_main": 0,
+      "weather_description": 0,
+      "date_time": 0,
+      "traffic_volume": 0
+    },
+    "traffic_volume_min": 0.0,
+    "traffic_volume_max": 7280.0,
+    "analysis_timestamp_count": 40575
+  }
+}

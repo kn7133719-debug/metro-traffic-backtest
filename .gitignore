@@ -1,0 +1,17 @@
+# Raw source files and extracted data (download again with the project downloader)
+raw/
+
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.part

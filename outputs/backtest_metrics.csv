@@ -1,0 +1,25 @@
+fold,model,train_start,train_end,validation_start,validation_end,test_start,test_end,train_n,validation_n,test_n,selected_params,n,mae,rmse,segment
+origin_2016,calendar_baseline,2012-10-02 09:00:00,2015-12-31 23:00:00,2016-01-01 00:00:00,2016-06-30 23:00:00,2016-07-01 00:00:00,2016-12-31 23:00:00,17491.000000,3476.000000,4362.000000,"{""max_features"": 1.0, ""min_samples_leaf"": 8}",4362,373.111810,584.451679,
+origin_2016,calendar_plus_weather,2012-10-02 09:00:00,2015-12-31 23:00:00,2016-01-01 00:00:00,2016-06-30 23:00:00,2016-07-01 00:00:00,2016-12-31 23:00:00,17491.000000,3476.000000,4362.000000,"{""max_features"": 1.0, ""min_samples_leaf"": 8}",4362,374.997175,593.303301,
+origin_2017,calendar_baseline,2012-10-02 09:00:00,2016-12-31 23:00:00,2017-01-01 00:00:00,2017-06-30 23:00:00,2017-07-01 00:00:00,2017-12-31 23:00:00,25329.000000,4316.000000,4397.000000,"{""max_features"": 1.0, ""min_samples_leaf"": 8}",4397,263.893644,433.092610,
+origin_2017,calendar_plus_weather,2012-10-02 09:00:00,2016-12-31 23:00:00,2017-01-01 00:00:00,2017-06-30 23:00:00,2017-07-01 00:00:00,2017-12-31 23:00:00,25329.000000,4316.000000,4397.000000,"{""max_features"": 1.0, ""min_samples_leaf"": 8}",4397,265.946928,441.597144,
+origin_2018,calendar_baseline,2012-10-02 09:00:00,2017-12-31 23:00:00,2018-01-01 00:00:00,2018-06-30 23:00:00,2018-07-01 00:00:00,2018-09-30 23:00:00,34042.000000,4329.000000,2204.000000,"{""max_features"": 1.0, ""min_samples_leaf"": 2}",2204,188.361386,312.249890,
+origin_2018,calendar_plus_weather,2012-10-02 09:00:00,2017-12-31 23:00:00,2018-01-01 00:00:00,2018-06-30 23:00:00,2018-07-01 00:00:00,2018-09-30 23:00:00,34042.000000,4329.000000,2204.000000,"{""max_features"": 1.0, ""min_samples_leaf"": 8}",2204,199.194248,358.747537,
+origin_2016,calendar_baseline,,,,,,,,,,,1096,112.964025,207.933511,night_00_05
+origin_2016,calendar_baseline,,,,,,,,,,,209,287.846828,347.219409,observed_peak_ge_train_p90
+origin_2016,calendar_plus_weather,,,,,,,,,,,1096,113.896259,209.933198,night_00_05
+origin_2016,calendar_plus_weather,,,,,,,,,,,209,294.156387,353.408164,observed_peak_ge_train_p90
+origin_2017,calendar_baseline,,,,,,,,,,,1097,93.758780,178.320595,night_00_05
+origin_2017,calendar_baseline,,,,,,,,,,,495,376.613648,455.830298,observed_peak_ge_train_p90
+origin_2017,calendar_plus_weather,,,,,,,,,,,1097,93.909820,180.977502,night_00_05
+origin_2017,calendar_plus_weather,,,,,,,,,,,495,373.647243,447.985712,observed_peak_ge_train_p90
+origin_2018,calendar_baseline,,,,,,,,,,,551,73.457880,136.594072,night_00_05
+origin_2018,calendar_baseline,,,,,,,,,,,186,184.164322,240.185693,observed_peak_ge_train_p90
+origin_2018,calendar_plus_weather,,,,,,,,,,,551,84.474703,163.882290,night_00_05
+origin_2018,calendar_plus_weather,,,,,,,,,,,186,245.291966,331.351460,observed_peak_ge_train_p90
+all_test_windows,calendar_baseline,,,,,,,,,10963.000000,per-fold; see backtest_details.json,10963,292.164787,480.355703,
+all_test_windows,calendar_baseline,,,,,,,,,,,2744,97.353223,183.652430,night_00_05
+all_test_windows,calendar_baseline,,,,,,,,,,,890,315.548659,394.881898,observed_peak_ge_train_p90
+all_test_windows,calendar_plus_weather,,,,,,,,,10963.000000,per-fold; see backtest_details.json,10963,295.916304,494.110817,
+all_test_windows,calendar_plus_weather,,,,,,,,,,,2744,99.998154,189.973882,night_00_05
+all_test_windows,calendar_plus_weather,,,,,,,,,,,890,328.155478,404.840557,observed_peak_ge_train_p90
