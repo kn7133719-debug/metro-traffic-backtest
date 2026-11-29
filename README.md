@@ -56,7 +56,8 @@
 Требуется Python 3.10+ и доступ к официальному URL при первом скачивании. Команды из корня проекта:
 
 ```bash
-cd /home/ubuntu/analytics-projects/04-metro-traffic
+git clone https://github.com/kn7133719-debug/metro-traffic-backtest.git
+cd metro-traffic-backtest
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
